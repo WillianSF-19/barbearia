@@ -1,54 +1,117 @@
-﻿<!doctype html>
-<html lang="pt-br">
+<!DOCTYPE html>
+<html lang="pt-BR">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Modern Barber Shop</title>
-    <meta name="description" content="Modern Barber Shop - cortes, barba e cuidados masculinos. Agende seu horário pelo WhatsApp." />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%91%93%3C/text%3E%3C/svg%3E" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modern Barber Shop | Projeto demonstrativo de barbearia</title>
+    <meta
+      name="description"
+      content="Projeto demonstrativo da Modern Barber Shop, com serviços, preços e formulário fictício de agendamento para fins de estudo e portfólio."
+    >
+    <meta name="theme-color" content="#0f0f10">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Modern Barber Shop | Projeto demonstrativo">
+    <meta
+      property="og:description"
+      content="Projeto fictício de barbearia desenvolvido para fins de estudo e portfólio."
+    >
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Modern Barber Shop | Projeto demonstrativo">
+    <meta
+      name="twitter:description"
+      content="Projeto fictício de barbearia desenvolvido para fins de estudo e portfólio."
+    >
+    <link rel="stylesheet" href="css/styles.css">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%91%93%3C/text%3E%3C/svg%3E"
+    >
   </head>
 
-  <body data-whatsapp="5591999999999">
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
     <header class="site-header">
       <div class="container header-inner">
-        <a href="#" class="logo">Modern <span>Barber Shop</span></a>
-        <nav class="nav" id="nav">
-          <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
-            <span class="bar"></span>
-            <span class="bar"></span>
-            <span class="bar"></span>
+        <a href="#inicio" class="logo">Modern <span>Barber Shop</span></a>
+
+        <nav class="nav" id="nav" aria-label="Navegação principal">
+          <button
+            class="nav-toggle"
+            id="navToggle"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+            aria-controls="navMenu"
+          >
+            <span class="bar" aria-hidden="true"></span>
+            <span class="bar" aria-hidden="true"></span>
+            <span class="bar" aria-hidden="true"></span>
           </button>
+
           <ul class="nav-menu" id="navMenu">
             <li><a href="#servicos">Serviços</a></li>
             <li><a href="#sobre">Sobre</a></li>
             <li><a href="#contato">Contato</a></li>
-            <li><a href="#agendar" class="btn btn-sm js-wa-cta" data-message="Olá! Quero agendar um horário.">Agendar</a></li>
+            <li><a href="#contato" class="btn btn-sm">Agendar</a></li>
           </ul>
         </nav>
       </div>
     </header>
 
-    <main>
-      <section class="hero" id="agendar" aria-label="Abertura">
+    <main id="conteudo">
+      <div class="container">
+        <p class="demo-notice">
+          Projeto fictício desenvolvido para fins de estudo e portfólio. Nome, endereço, telefone,
+          preços, horários e demais informações comerciais são meramente demonstrativos.
+        </p>
+      </div>
+
+      <section class="hero" id="inicio">
         <div class="container hero-inner">
           <div class="hero-text">
             <h1>Estilo clássico, cuidado moderno</h1>
-            <p>Experiência completa em corte de cabelo, barba e cuidados masculinos. Atendimento com hora marcada.</p>
+            <p>
+              Experiência completa em corte de cabelo, barba e cuidados masculinos. Atendimento com
+              hora marcada.
+            </p>
             <div class="hero-ctas">
-              <a class="btn js-wa-cta" data-message="Olá! Gostaria de saber horários disponíveis.">
-                <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M19.11 17.42c-.29-.15-1.7-.84-1.96-.94s-.45-.15-.64.15s-.73.94-.9 1.12s-.33.22-.62.07a7.88 7.88 0 0 1-2.33-1.44a8.77 8.77 0 0 1-1.63-2c-.17-.29 0-.45.13-.6s.29-.33.42-.51s.17-.29.26-.49s0-.37-.02-.52s-.64-1.55-.88-2.12s-.47-.49-.64-.5h-.54a1 1 0 0 0-.73.34a3.06 3.06 0 0 0-.96 2.27a5.3 5.3 0 0 0 1.11 2.83a12.16 12.16 0 0 0 4.66 4.17a15.94 15.94 0 0 0 1.59.58a3.83 3.83 0 0 0 1.76.11a2.88 2.88 0 0 0 1.88-1.33a2.36 2.36 0 0 0 .16-1.33c-.08-.11-.26-.17-.55-.32M16 3A13 13 0 0 0 3 16a12.79 12.79 0 0 0 1.75 6.5L3 29l6.7-1.76A13 13 0 1 0 16 3m7.73 19.42A10.36 10.36 0 0 1 9.94 24l-.56-.33l-3.32.87l.89-3.23l-.36-.58a10.34 10.34 0 1 1 17.14 1.69"/></svg>
+              <a
+                class="btn js-whatsapp-link"
+                href="https://wa.me/5591999999999?text=Ol%C3%A1%21%20Gostaria%20de%20saber%20hor%C3%A1rios%20dispon%C3%ADveis."
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Falar no WhatsApp demonstrativo, abre em nova aba"
+              >
+                <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M19.11 17.42c-.29-.15-1.7-.84-1.96-.94s-.45-.15-.64.15s-.73.94-.9 1.12s-.33.22-.62.07a7.88 7.88 0 0 1-2.33-1.44a8.77 8.77 0 0 1-1.63-2c-.17-.29 0-.45.13-.6s.29-.33.42-.51s.17-.29.26-.49s0-.37-.02-.52s-.64-1.55-.88-2.12s-.47-.49-.64-.5h-.54a1 1 0 0 0-.73.34a3.06 3.06 0 0 0-.96 2.27a5.3 5.3 0 0 0 1.11 2.83a12.16 12.16 0 0 0 4.66 4.17a15.94 15.94 0 0 0 1.59.58a3.83 3.83 0 0 0 1.76.11a2.88 2.88 0 0 0 1.88-1.33a2.36 2.36 0 0 0 .16-1.33c-.08-.11-.26-.17-.55-.32M16 3A13 13 0 0 0 3 16a12.79 12.79 0 0 0 1.75 6.5L3 29l6.7-1.76A13 13 0 1 0 16 3m7.73 19.42A10.36 10.36 0 0 1 9.94 24l-.56-.33l-3.32.87l.89-3.23l-.36-.58a10.34 10.34 0 1 1 17.14 1.69"
+                  >
+                </svg>
                 Falar no WhatsApp
               </a>
               <a href="#servicos" class="btn btn-outline">Ver serviços</a>
             </div>
+            <p
+              class="status"
+              id="whatsappStatus"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></p>
           </div>
-          <div class="hero-card" aria-hidden="true">
+
+          <div class="hero-card">
             <div class="hero-photo">
-              <picture>
-                <source srcset="img/hero.jpg" type="image/jpeg" />
-                <img src="img/hero.jpg" alt="Corte de cabelo na barbearia" width="1152" height="768" loading="eager" decoding="async" />
-              </picture>
+              <img
+                src="img/hero.jpg"
+                alt="Cliente recebendo um corte de cabelo na barbearia"
+                width="1200"
+                height="800"
+                loading="eager"
+                decoding="async"
+              >
             </div>
             <ul class="badges">
               <li>Cortes</li>
@@ -59,7 +122,7 @@
         </div>
       </section>
 
-      <section class="section" id="servicos" aria-label="Serviços">
+      <section class="section" id="servicos">
         <div class="container">
           <h2 class="section-title">Serviços</h2>
           <div class="grid services">
@@ -68,44 +131,72 @@
               <p>Do clássico ao moderno, com finalização profissional.</p>
               <div class="card-footer">
                 <span class="price">R$ 45</span>
-                <button class="btn btn-sm js-wa-cta" data-message="Olá! Quero agendar um Corte Masculino.">Agendar</button>
+                <button
+                  class="btn btn-sm js-wa-button"
+                  type="button"
+                  data-message="Olá! Quero agendar um Corte Masculino."
+                >
+                  Agendar
+                </button>
               </div>
             </article>
+
             <article class="card">
               <h3>Barba Completa</h3>
               <p>Barba modelada com toalha quente e produtos premium.</p>
               <div class="card-footer">
                 <span class="price">R$ 35</span>
-                <button class="btn btn-sm js-wa-cta" data-message="Olá! Quero agendar uma Barba Completa.">Agendar</button>
+                <button
+                  class="btn btn-sm js-wa-button"
+                  type="button"
+                  data-message="Olá! Quero agendar uma Barba Completa."
+                >
+                  Agendar
+                </button>
               </div>
             </article>
+
             <article class="card">
               <h3>Combo Corte + Barba</h3>
               <p>Pacote completo para sair renovado.</p>
               <div class="card-footer">
                 <span class="price">R$ 70</span>
-                <button class="btn btn-sm js-wa-cta" data-message="Olá! Quero agendar o Combo Corte + Barba.">Agendar</button>
+                <button
+                  class="btn btn-sm js-wa-button"
+                  type="button"
+                  data-message="Olá! Quero agendar o Combo Corte + Barba."
+                >
+                  Agendar
+                </button>
               </div>
             </article>
+
             <article class="card">
               <h3>Kids</h3>
               <p>Cortes infantis com paciência e atenção aos pequenos.</p>
               <div class="card-footer">
                 <span class="price">R$ 40</span>
-                <button class="btn btn-sm js-wa-cta" data-message="Olá! Quero agendar um Corte Kids.">Agendar</button>
+                <button
+                  class="btn btn-sm js-wa-button"
+                  type="button"
+                  data-message="Olá! Quero agendar um Corte Kids."
+                >
+                  Agendar
+                </button>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="section alt" id="sobre" aria-label="Sobre nós">
+      <section class="section alt" id="sobre">
         <div class="container about">
-          <div class="about-text">
+          <div>
             <h2 class="section-title">Sobre a Barbearia</h2>
             <p>
               Desde 2020, a Modern Barber Shop oferece um atendimento de qualidade, em um ambiente
-              aconchegante e com profissionais experientes. Valorizamos o cuidado e a experiência do cliente.
+              aconchegante e com profissionais experientes. Valorizamos o cuidado e a experiência do
+              cliente.
             </p>
             <ul class="features">
               <li>Profissionais experientes</li>
@@ -114,16 +205,21 @@
               <li>Atendimento com hora marcada</li>
             </ul>
           </div>
+
           <div class="about-photo">
-            <picture>
-              <source srcset="img/about.jpg" type="image/jpeg" />
-              <img src="img/about.jpg" alt="Aparando a barba com máquina" width="1152" height="768" loading="lazy" decoding="async" />
-            </picture>
+            <img
+              src="img/about.jpg"
+              alt="Barba sendo aparada com máquina"
+              width="1200"
+              height="800"
+              loading="lazy"
+              decoding="async"
+            >
           </div>
         </div>
       </section>
 
-      <section class="section" id="contato" aria-label="Contato">
+      <section class="section" id="contato">
         <div class="container">
           <h2 class="section-title">Contato e Agendamento</h2>
           <div class="grid contact">
@@ -136,46 +232,101 @@
               </ul>
               <address class="address">
                 Rua das Tesouras, 123 - Centro, Cidade/UF
-                <br />
-                <a href="https://maps.google.com/" target="_blank" rel="noopener noreferrer">Ver no mapa</a>
+                <br>
+                <a
+                  href="https://maps.google.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Abrir a página inicial do Google Maps como demonstração, abre em nova aba"
+                >
+                  Google Maps (link demonstrativo)
+                </a>
               </address>
               <div class="contact-actions">
-                <button class="btn js-wa-cta" data-message="Olá! Gostaria de tirar uma dúvida.">Chamar no WhatsApp</button>
+                <button
+                  class="btn js-wa-button"
+                  type="button"
+                  data-message="Olá! Gostaria de tirar uma dúvida."
+                >
+                  Chamar no WhatsApp
+                </button>
               </div>
             </div>
 
             <div class="contact-card">
               <h3>Formulário para WhatsApp</h3>
-              <form id="whatsapp-form" class="form">
-                <div class="form-row">
-                  <label for="nome">Nome</label>
-                  <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
-                </div>
-                <div class="form-grid">
+              <p class="form-notice">
+                Os dados preenchidos serão usados somente para montar uma mensagem no WhatsApp
+                demonstrativo. Não insira dados pessoais reais, pois este projeto é fictício.
+              </p>
+              <p class="form-notice">
+                Os horários são demonstrativos e a disponibilidade não é validada pelo site.
+              </p>
+
+              <form id="whatsappForm" class="form" action="#contato" method="post">
+                <noscript>
+                  <p class="noscript-notice">
+                    O formulário demonstrativo permanece desabilitado sem JavaScript para impedir o
+                    envio acidental de dados.
+                  </p>
+                </noscript>
+
+                <fieldset id="whatsappFormFields" disabled>
+                  <legend class="visually-hidden">Dados para a mensagem demonstrativa</legend>
                   <div class="form-row">
-                    <label for="servico">Serviço</label>
-                    <select id="servico" name="servico" required>
-                      <option value="" disabled selected>Escolha um serviço</option>
-                      <option>Corte Masculino</option>
-                      <option>Barba Completa</option>
-                      <option>Combo Corte + Barba</option>
-                      <option>Corte Kids</option>
-                    </select>
+                    <label for="nome">Nome</label>
+                    <input
+                      type="text"
+                      id="nome"
+                      name="nome"
+                      placeholder="Seu nome"
+                      autocomplete="name"
+                      required
+                    >
                   </div>
+
+                  <div class="form-grid">
+                    <div class="form-row">
+                      <label for="servico">Serviço</label>
+                      <select id="servico" name="servico" autocomplete="off" required>
+                        <option value="" disabled selected>Escolha um serviço</option>
+                        <option>Corte Masculino</option>
+                        <option>Barba Completa</option>
+                        <option>Combo Corte + Barba</option>
+                        <option>Corte Kids</option>
+                      </select>
+                    </div>
+                    <div class="form-row">
+                      <label for="data">Data</label>
+                      <input type="date" id="data" name="data" autocomplete="off" required>
+                    </div>
+                    <div class="form-row">
+                      <label for="hora">Hora</label>
+                      <input type="time" id="hora" name="hora" autocomplete="off" required>
+                    </div>
+                  </div>
+
                   <div class="form-row">
-                    <label for="data">Data</label>
-                    <input type="date" id="data" name="data" required />
+                    <label for="mensagem">Mensagem (opcional)</label>
+                    <textarea
+                      id="mensagem"
+                      name="mensagem"
+                      rows="4"
+                      placeholder="Alguma observação?"
+                      autocomplete="off"
+                    ></textarea>
                   </div>
-                  <div class="form-row">
-                    <label for="hora">Hora</label>
-                    <input type="time" id="hora" name="hora" required />
-                  </div>
-                </div>
-                <div class="form-row">
-                  <label for="mensagem">Mensagem (opcional)</label>
-                  <textarea id="mensagem" name="mensagem" rows="4" placeholder="Alguma observação?"></textarea>
-                </div>
-                <button type="submit" class="btn">Enviar para WhatsApp</button>
+
+                  <button type="submit" class="btn">Enviar para WhatsApp</button>
+                </fieldset>
+
+                <p
+                  class="status"
+                  id="formStatus"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                ></p>
               </form>
             </div>
           </div>
@@ -183,13 +334,26 @@
       </section>
     </main>
 
-    <a class="wa-float js-wa-cta" aria-label="Abrir WhatsApp" title="Falar no WhatsApp" data-message="Olá! Vim pelo site.">
-      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M19.11 17.42c-.29-.15-1.7-.84-1.96-.94s-.45-.15-.64.15s-.73.94-.9 1.12s-.33.22-.62.07a7.88 7.88 0 0 1-2.33-1.44a8.77 8.77 0 0 1-1.63-2c-.17-.29 0-.45.13-.6s.29-.33.42-.51s.17-.29.26-.49s0-.37-.02-.52s-.64-1.55-.88-2.12s-.47-.49-.64-.5h-.54a1 1 0 0 0-.73.34a3.06 3.06 0 0 0-.96 2.27a5.3 5.3 0 0 0 1.11 2.83a12.16 12.16 0 0 0 4.66 4.17a15.94 15.94 0 0 0 1.59.58a3.83 3.83 0 0 0 1.76.11a2.88 2.88 0 0 0 1.88-1.33a2.36 2.36 0 0 0 .16-1.33c-.08-.11-.26-.17-.55-.32M16 3A13 13 0 0 0 3 16a12.79 12.79 0 0 0 1.75 6.5L3 29l6.7-1.76A13 13 0 1 0 16 3m7.73 19.42A10.36 10.36 0 0 1 9.94 24l-.56-.33l-3.32.87l.89-3.23l-.36-.58a10.34 10.34 0 1 1 17.14 1.69"/></svg>
+    <a
+      class="wa-float js-whatsapp-link"
+      href="https://wa.me/5591999999999?text=Ol%C3%A1%21%20Vim%20pelo%20site%20demonstrativo."
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Abrir o WhatsApp demonstrativo em nova aba"
+      title="Falar no WhatsApp demonstrativo"
+    >
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M19.11 17.42c-.29-.15-1.7-.84-1.96-.94s-.45-.15-.64.15s-.73.94-.9 1.12s-.33.22-.62.07a7.88 7.88 0 0 1-2.33-1.44a8.77 8.77 0 0 1-1.63-2c-.17-.29 0-.45.13-.6s.29-.33.42-.51s.17-.29.26-.49s0-.37-.02-.52s-.64-1.55-.88-2.12s-.47-.49-.64-.5h-.54a1 1 0 0 0-.73.34a3.06 3.06 0 0 0-.96 2.27a5.3 5.3 0 0 0 1.11 2.83a12.16 12.16 0 0 0 4.66 4.17a15.94 15.94 0 0 0 1.59.58a3.83 3.83 0 0 0 1.76.11a2.88 2.88 0 0 0 1.88-1.33a2.36 2.36 0 0 0 .16-1.33c-.08-.11-.26-.17-.55-.32M16 3A13 13 0 0 0 3 16a12.79 12.79 0 0 0 1.75 6.5L3 29l6.7-1.76A13 13 0 1 0 16 3m7.73 19.42A10.36 10.36 0 0 1 9.94 24l-.56-.33l-3.32.87l.89-3.23l-.36-.58a10.34 10.34 0 1 1 17.14 1.69"
+        >
+      </svg>
     </a>
 
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>© <span id="year"></span> Modern Barber Shop</p>
+        <p>© <span id="year">2026</span> Modern Barber Shop</p>
+        <p>Projeto fictício para fins demonstrativos.</p>
       </div>
     </footer>
 

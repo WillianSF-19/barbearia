@@ -1,126 +1,308 @@
-﻿(function () {
-  var body = document.body || document.documentElement;
-  var raw = body ? body.getAttribute("data-whatsapp") || "" : "";
-  var phoneMatch = raw.match(/\d+/g);
-  var phone = phoneMatch ? phoneMatch.join("") : "";
+(function () {
+  "use strict";
 
-  var now = new Date();
-  var yearEl = document.getElementById("year");
-  if (yearEl) {
-    yearEl.textContent = String(now.getFullYear());
+  // Configuração
+  const root = document.documentElement;
+  const body = document.body;
+  const desktopMedia = window.matchMedia("(min-width: 768px)");
+  const nav = document.getElementById("nav");
+  const navToggle = document.getElementById("navToggle");
+  const navMenu = document.getElementById("navMenu");
+  const whatsappConfigLink = document.querySelector(".js-whatsapp-link");
+  const whatsappStatus = document.getElementById("whatsappStatus");
+  const form = document.getElementById("whatsappForm");
+  const formFields = document.getElementById("whatsappFormFields");
+  const formStatus = document.getElementById("formStatus");
+  const dateInput = document.getElementById("data");
+  const yearElement = document.getElementById("year");
+
+  // Disponibilidade do JavaScript
+  function enableJavaScriptEnhancements() {
+    root.classList.add("js");
+
+    if (formFields) {
+      formFields.disabled = false;
+    }
   }
 
-  var nav = document.getElementById("nav");
-  var navToggle = document.getElementById("navToggle");
-  var navMenu = document.getElementById("navMenu");
+  // Menu
+  function isDesktop() {
+    return desktopMedia.matches;
+  }
 
-  function setMenuState(isOpen) {
+  function isMenuOpen() {
+    return Boolean(nav && nav.classList.contains("open"));
+  }
+
+  function getMenuFocusableElements() {
+    if (!navToggle || !navMenu) {
+      return [];
+    }
+
+    return [navToggle, ...navMenu.querySelectorAll("a[href], button:not([disabled])")];
+  }
+
+  function setMenuState(isOpen, options) {
     if (!nav || !navToggle || !navMenu) {
       return;
     }
-    if (isOpen) {
-      nav.classList.add("open");
-    } else {
-      nav.classList.remove("open");
+
+    const settings = options || {};
+    const shouldOpen = !isDesktop() && isOpen;
+
+    nav.classList.toggle("open", shouldOpen);
+    body.classList.toggle("menu-open", shouldOpen);
+    navToggle.setAttribute("aria-expanded", String(shouldOpen));
+    navToggle.setAttribute("aria-label", shouldOpen ? "Fechar menu" : "Abrir menu");
+    navMenu.inert = !isDesktop() && !shouldOpen;
+
+    if (shouldOpen && settings.focusFirst) {
+      const firstLink = navMenu.querySelector("a[href]");
+      if (firstLink) {
+        firstLink.focus();
+      }
     }
-    navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    navMenu.setAttribute("aria-hidden", isOpen ? "false" : "true");
+
+    if (!shouldOpen && settings.restoreFocus) {
+      navToggle.focus();
+    }
   }
 
-  if (nav && navToggle && navMenu) {
+  function synchronizeMenuWithViewport() {
     setMenuState(false);
+  }
+
+  function handleMenuKeydown(event) {
+    if (isDesktop() || !isMenuOpen()) {
+      return;
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setMenuState(false, { restoreFocus: true });
+      return;
+    }
+
+    if (event.key !== "Tab") {
+      return;
+    }
+
+    const focusableElements = getMenuFocusableElements();
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (!firstElement || !lastElement) {
+      return;
+    }
+
+    if (event.shiftKey && document.activeElement === firstElement) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && document.activeElement === lastElement) {
+      event.preventDefault();
+      firstElement.focus();
+    } else if (!nav.contains(document.activeElement)) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  }
+
+  function initializeMenu() {
+    if (!nav || !navToggle || !navMenu) {
+      return;
+    }
+
+    synchronizeMenuWithViewport();
 
     navToggle.addEventListener("click", function () {
-      var isOpen = !nav.classList.contains("open");
-      setMenuState(isOpen);
+      setMenuState(!isMenuOpen(), { focusFirst: !isMenuOpen() });
     });
 
     navMenu.addEventListener("click", function (event) {
-      var target = event.target || event.srcElement;
-      if (target && target.tagName === "A") {
+      if (event.target.closest("a[href]")) {
         setMenuState(false);
       }
     });
-  }
 
-  function getValue(form, selector) {
-    var el = form.querySelector(selector);
-    if (el && typeof el.value === "string") {
-      return el.value.trim();
-    }
-    return "";
-  }
-
-  function formatDateISOToBR(iso) {
-    if (!iso || iso.indexOf("-") === -1) {
-      return iso || "";
-    }
-    var parts = iso.split("-");
-    if (parts.length !== 3) {
-      return iso;
-    }
-    return parts[2] + "/" + parts[1] + "/" + parts[0];
-  }
-
-  function buildMessageFromForm(form) {
-    var nome = getValue(form, "#nome");
-    var servico = getValue(form, "#servico");
-    var data = getValue(form, "#data");
-    var hora = getValue(form, "#hora");
-    var msg = getValue(form, "#mensagem");
-    var dataBR = formatDateISOToBR(data);
-
-    var lines = ["Olá! Quero agendar um horário."];
-
-    if (nome) {
-      lines.push("• Nome: " + nome);
-    }
-    if (servico) {
-      lines.push("• Serviço: " + servico);
-    }
-    if (dataBR || hora) {
-      var agenda = [];
-      if (dataBR) {
-        agenda.push(dataBR);
+    document.addEventListener("click", function (event) {
+      if (isMenuOpen() && !nav.contains(event.target)) {
+        setMenuState(false);
       }
-      if (hora) {
-        agenda.push(hora);
-      }
-      lines.push("• Quando: " + agenda.join(" às "));
-    }
-    if (msg) {
-      lines.push("• Observação: " + msg);
+    });
+
+    document.addEventListener("keydown", handleMenuKeydown);
+    desktopMedia.addEventListener("change", synchronizeMenuWithViewport);
+  }
+
+  // WhatsApp e serviços
+  function getWhatsAppBaseUrl() {
+    if (!whatsappConfigLink) {
+      return "";
     }
 
-    lines.push("", "Enviado pelo site.");
+    try {
+      const configuredUrl = new URL(whatsappConfigLink.href);
+      return configuredUrl.origin + configuredUrl.pathname;
+    } catch (error) {
+      return "";
+    }
+  }
+
+  function buildWhatsAppUrl(message) {
+    const baseUrl = getWhatsAppBaseUrl();
+    return baseUrl ? baseUrl + "?text=" + encodeURIComponent(message) : "";
+  }
+
+  function updateStatus(element, message) {
+    if (element) {
+      element.textContent = message;
+    }
+  }
+
+  function openWhatsApp(message, statusElement) {
+    const url = buildWhatsAppUrl(message);
+
+    if (!url) {
+      updateStatus(statusElement, "O WhatsApp demonstrativo não está configurado.");
+      return false;
+    }
+
+    const popup = window.open("", "_blank");
+
+    if (!popup) {
+      updateStatus(
+        statusElement,
+        "A nova aba foi bloqueada. Permita pop-ups para abrir o WhatsApp demonstrativo."
+      );
+      return false;
+    }
+
+    popup.opener = null;
+    popup.location.href = url;
+    updateStatus(statusElement, "WhatsApp demonstrativo aberto em uma nova aba. A mensagem não foi enviada.");
+    return true;
+  }
+
+  function initializeWhatsAppButtons() {
+    const buttons = document.querySelectorAll(".js-wa-button");
+
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const message = button.dataset.message || "Olá! Vim pelo site demonstrativo.";
+        openWhatsApp(message, whatsappStatus);
+      });
+    });
+  }
+
+  // Formulário, data e horário
+  function getFormValue(selector) {
+    if (!form) {
+      return "";
+    }
+
+    const field = form.querySelector(selector);
+    return field && typeof field.value === "string" ? field.value.trim() : "";
+  }
+
+  function formatDateToBrazilian(isoDate) {
+    const parts = isoDate.split("-");
+    return parts.length === 3 ? parts[2] + "/" + parts[1] + "/" + parts[0] : isoDate;
+  }
+
+  function getLocalDateISO() {
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    return year + "-" + month + "-" + day;
+  }
+
+  function validateDate() {
+    if (!dateInput) {
+      return true;
+    }
+
+    const selectedDate = dateInput.value;
+    const minimumDate = dateInput.min;
+    const isPastDate = Boolean(selectedDate && minimumDate && selectedDate < minimumDate);
+    const validationMessage = isPastDate ? "Escolha a data de hoje ou uma data futura." : "";
+
+    dateInput.setCustomValidity(validationMessage);
+
+    if (validationMessage) {
+      updateStatus(formStatus, validationMessage);
+    }
+
+    return !isPastDate;
+  }
+
+  function buildFormMessage() {
+    const name = getFormValue("#nome");
+    const service = getFormValue("#servico");
+    const date = getFormValue("#data");
+    const time = getFormValue("#hora");
+    const note = getFormValue("#mensagem");
+    const lines = ["Olá! Quero agendar um horário."];
+
+    lines.push("• Nome: " + name);
+    lines.push("• Serviço: " + service);
+    lines.push("• Quando: " + formatDateToBrazilian(date) + " às " + time);
+
+    if (note) {
+      lines.push("• Observação: " + note);
+    }
+
+    lines.push("", "Enviado pelo site demonstrativo.");
     return lines.join("\n");
   }
 
-  function openWhatsAppWith(message) {
-    if (!phone) {
-      alert("Número do WhatsApp não configurado. Edite o atributo data-whatsapp no <body>.");
+  function initializeForm() {
+    if (!form || !formFields || !dateInput) {
       return;
     }
-    var text = message || "Olá! Vim pelo site.";
-    var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
-    window.open(url, "_blank");
-  }
 
-  var ctas = document.querySelectorAll(".js-wa-cta");
-  for (var i = 0; i < ctas.length; i += 1) {
-    ctas[i].addEventListener("click", function (event) {
-      event.preventDefault();
-      var msg = this.getAttribute("data-message") || "Olá! Vim pelo site.";
-      openWhatsAppWith(msg);
+    dateInput.min = getLocalDateISO();
+    dateInput.addEventListener("input", function () {
+      if (validateDate() && formStatus) {
+        formStatus.textContent = "";
+      }
     });
-  }
 
-  var form = document.getElementById("whatsapp-form");
-  if (form) {
+    form.addEventListener(
+      "invalid",
+      function () {
+        updateStatus(formStatus, "Revise os campos obrigatórios antes de continuar.");
+      },
+      true
+    );
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      var message = buildMessageFromForm(form);
-      openWhatsAppWith(message);
+
+      if (!validateDate() || !form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      openWhatsApp(buildFormMessage(), formStatus);
     });
   }
+
+  // Rodapé
+  function updateCurrentYear() {
+    if (yearElement) {
+      yearElement.textContent = String(new Date().getFullYear());
+    }
+  }
+
+  // Inicialização
+  function initialize() {
+    enableJavaScriptEnhancements();
+    initializeMenu();
+    initializeWhatsAppButtons();
+    initializeForm();
+    updateCurrentYear();
+  }
+
+  initialize();
 })();
